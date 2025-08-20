@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive Recipe Card – Chocolate Cake</title>
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+  <div class="wrap">
+    <article class="card" role="article" aria-labelledby="title">
+      <header class="header">
+        <h1 id="title" class="title">Chocolate Cake</h1>
+        <div class="meta" aria-label="Recipe meta">
+          <span class="badge" title="Prep time"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> <strong>45m</strong> Prep</span>
+          <span class="badge" title="Serving size"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M7 10h10M9 14h6M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Serves <strong>8</strong></span>
+          <button class="toggle-btn print-hide" onclick="window.print()">Print</button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- Dish image -->
+        <figure class="dish" aria-label="Dish image">
+          <img alt="Chocolate cake" src="img.jpg" />
+          <div class="shine" aria-hidden="true"></div>
+        </figure>
+
+        <!-- Right column -->
+        <div class="stack">
+          <!-- Progress + status -->
+          <div class="stack">
+            <div class="progress" aria-label="Progress"><div class="bar" id="progressBar"></div></div>
+            <div class="status" role="status" aria-live="polite">
+              <span id="stepStatus">0 / 8 steps</span>
+              <span>•</span>
+              <span id="timer">00:45:00</span>
+            </div>
+          </div>
+
+          <!-- Ingredients -->
+          <section class="section" aria-labelledby="ingredients-h">
+            <div class="section-header" onclick="toggleSection('ingredients')" role="button" tabindex="0" aria-expanded="false" aria-controls="ingredients-content">
+              <h3 id="ingredients-h">Ingredients</h3>
+              <button class="toggle-btn" onclick="event.stopPropagation(); toggleSection('ingredients')">Show</button>
+            </div>
+            <div id="ingredients-content" class="content" aria-hidden="true">
+              <ul class="ingredients" id="ingredients-list">
+                <li><input type="checkbox"/> 1 ¾ cups all-purpose flour</li>
+                <li><input type="checkbox"/> 1 ½ cups sugar</li>
+                <li><input type="checkbox"/> ¾ cup cocoa powder</li>
+                <li><input type="checkbox"/> 1 ½ tsp baking powder</li>
+                <li><input type="checkbox"/> 1 ½ tsp baking soda</li>
+                <li><input type="checkbox"/> 2 eggs</li>
+                <li><input type="checkbox"/> 1 cup milk</li>
+                <li><input type="checkbox"/> ½ cup vegetable oil</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Steps -->
+          <section class="section" aria-labelledby="steps-h">
+            <div class="section-header" onclick="toggleSection('steps')" role="button" tabindex="0" aria-expanded="true" aria-controls="steps-content">
+              <h3 id="steps-h">Steps</h3>
+              <button class="toggle-btn" onclick="event.stopPropagation(); toggleSection('steps')">Hide</button>
+            </div>
+            <div id="steps-content" class="content open" aria-hidden="false">
+              <ol class="steps" id="steps-list">
+                <li>Preheat oven to 175°C (350°F). Grease and flour two 9-inch pans.</li>
+                <li>Whisk dry ingredients together in a bowl.</li>
+                <li>Add eggs, milk, and oil; mix until smooth.</li>
+                <li>Stir in 1 cup boiling water (batter will be thin).</li>
+                <li>Divide batter evenly between prepared pans.</li>
+                <li>Bake 30–35 minutes, until a toothpick comes out clean.</li>
+                <li>Cool in pans for 10 minutes, then invert to racks.</li>
+                <li>Frost when completely cool and serve.</li>
+              </ol>
+              <div class="controls">
+                <button class="btn primary" id="startBtn">Start Cooking</button>
+                <button class="btn" id="nextBtn" disabled>Next Step</button>
+                <button class="btn danger" id="resetBtn" disabled>Reset</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <p style="margin-top:16px; color:var(--muted); font-size:14px">Tip: Click an ingredient to check it off. Use <em>Start Cooking</em> to step through the instructions with a live progress bar and timer.</p>
+  </div>
+  <script src="script.js"></script>
+  </body>
+</html>
