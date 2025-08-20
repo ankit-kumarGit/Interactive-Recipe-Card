@@ -17,3 +17,5 @@ A responsive and interactive recipe card built using HTML, CSS, and JavaScript. 
 📊 Progress bar that updates as you complete steps
 
 🖨 Print-friendly layout for physical copies
+
+## Live Link: https://chocorecipecard.netlify.app/
